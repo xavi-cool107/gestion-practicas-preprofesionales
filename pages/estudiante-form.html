@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar estudiante – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <!-- estilos del sistema -->
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- menú lateral -->
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-marca" href="../dashboard.html">
+      <img src="../img/logo.png" alt="" width="38" height="38">
+      <span>
+        <strong>Prácticas</strong>
+        <small>Preprofesionales</small>
+      </span>
+    </a>
+
+    <!-- enlaces del menú, el de la página actual lleva aria-current="page" -->
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <span class="sidebar-grupo">General</span>
+      <a href="../dashboard.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Panel
+      </a>
+
+      <span class="sidebar-grupo">Gestión</span>
+      <a href="empresas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h4a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></svg>
+        Empresas y convenios
+      </a>
+      <a href="estudiantes.html" aria-current="page">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Estudiantes
+      </a>
+      <a href="asignaciones.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+        Asignaciones
+      </a>
+      <a href="registro-horas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Registro de horas
+      </a>
+      <a href="reportes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        Reportes
+      </a>
+    </nav>
+
+    <!-- pie del menú -->
+    <div class="sidebar-pie">
+      <p>Gestión de Prácticas</p>
+      <p>UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+  </aside>
+
+  <!-- fondo oscuro que tapa la página cuando el menú se abre en celular -->
+  <div class="sidebar-fondo" id="sidebarFondo" aria-hidden="true"></div>
+
+  <div class="app-contenido">
+
+    <!-- barra de arriba: botón ☰, título, usuario y cerrar sesión -->
+    <header class="topbar">
+      <button type="button" class="boton-menu" id="botonMenu" aria-controls="sidebar" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <p class="topbar-titulo">Estudiantes</p>
+
+      <div class="topbar-usuario">
+        <span class="avatar" data-usuario-iniciales aria-hidden="true">CD</span>
+        <span class="topbar-datos">
+          <strong data-usuario-nombre>Coordinación de Prácticas</strong>
+          <small data-usuario-rol>Coordinador</small>
+        </span>
+        <a class="boton boton-secundario boton-chico" href="../index.html" data-cerrar-sesion>Cerrar sesión</a>
+      </div>
+    </header>
+
+    <!-- contenido de la página -->
+    <main class="contenido">
+
+      <!-- título, migas de pan y botones de la página -->
+      <div class="pagina-cabecera">
+        <div>
+          <h1 class="titulo-pagina" id="tituloEstudiante">Registrar estudiante</h1>
+          <nav class="migas" aria-label="Migas de pan"><a href="../dashboard.html">Inicio</a> <span aria-hidden="true">›</span> <a href="estudiantes.html">Estudiantes</a> <span aria-hidden="true">›</span> <span aria-current="page">Registrar estudiante</span></nav>
+          <p class="subtitulo">Completa los datos. Los campos con * son obligatorios.</p>
+        </div>
+        <div class="pagina-acciones">
+          <a href="estudiantes.html" class="boton boton-secundario">Volver al listado</a>
+        </div>
+      </div>
+
+      <!-- panel: datos del estudiante -->
+      <section class="panel">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">Datos del estudiante</h2>
+          <span class="texto-suave">Los campos con * son obligatorios</span>
+        </div>
+
+        <!-- formulario de estudiante, al editar llega precargado por la url (app.js) -->
+        <form class="formulario" data-demo="mensajeEstudiante"
+              data-mensaje="Estudiante guardado correctamente (datos de ejemplo).">
+
+          <div class="campo">
+            <label for="cedula">Cédula <span class="campo-obligatorio">*</span></label>
+            <!-- cédula: exactamente 10 números (pattern y maxlength) -->
+            <input type="text" id="cedula" name="cedula" required
+                   pattern="[0-9]{10}" maxlength="10" inputmode="numeric"
+                   placeholder="0912345678">
+            <span class="ayuda">10 dígitos, sin guiones.</span>
+          </div>
+
+          <div class="campo">
+            <label for="fecha_nacimiento">Fecha de nacimiento</label>
+            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+          </div>
+
+          <div class="campo">
+            <label for="apellidos">Apellidos <span class="campo-obligatorio">*</span></label>
+            <input type="text" id="apellidos" name="apellidos" required placeholder="Mendoza Vera">
+          </div>
+
+          <div class="campo">
+            <label for="nombres">Nombres <span class="campo-obligatorio">*</span></label>
+            <input type="text" id="nombres" name="nombres" required placeholder="Carlos Andrés">
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo institucional <span class="campo-obligatorio">*</span></label>
+            <input type="email" id="correo" name="correo" required
+                   placeholder="nombre@universidad.edu.ec">
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="0991234567">
+          </div>
+
+          <div class="campo">
+            <label for="carrera">Carrera <span class="campo-obligatorio">*</span></label>
+            <select id="carrera" name="carrera" required>
+              <option value="">Selecciona una carrera</option>
+              <option>Ingeniería en Software</option>
+              <option>Administración de Empresas</option>
+              <option>Contabilidad y Auditoría</option>
+              <option>Diseño Gráfico</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="ciclo">Ciclo <span class="campo-obligatorio">*</span></label>
+            <select id="ciclo" name="ciclo" required>
+              <option value="">Selecciona el ciclo</option>
+              <option>1.º</option>
+              <option>2.º</option>
+              <option>3.º</option>
+              <option>4.º</option>
+              <option>5.º</option>
+              <option>6.º</option>
+              <option>7.º</option>
+              <option>8.º</option>
+              <option>9.º</option>
+              <option>10.º</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+              <option>Activo</option>
+              <option>Inactivo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="periodo">Periodo de prácticas <span class="campo-obligatorio">*</span></label>
+            <select id="periodo" name="periodo" required>
+              <option>2026-2</option>
+              <option>2026-1</option>
+            </select>
+          </div>
+
+          <div class="campo completo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" rows="3"></textarea>
+          </div>
+
+          <div class="estado-formulario" id="mensajeEstudiante" role="status"></div>
+
+          <!-- botones del formulario -->
+          <div class="acciones-form">
+            <a href="estudiantes.html" class="boton boton-secundario">Cancelar</a>
+            <button type="submit" class="boton">Guardar estudiante</button>
+          </div>
+
+        <p class="nota-obligatoria"><span class="campo-obligatorio">*</span> Campo obligatorio</p>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- js general: menú, sesión, filtros, ventanas y botones de las tablas -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

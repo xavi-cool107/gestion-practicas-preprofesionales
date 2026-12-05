@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes y validación – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-marca" href="../dashboard.html">
+      <img src="../img/logo.png" alt="" width="38" height="38">
+      <span>
+        <strong>Prácticas</strong>
+        <small>Preprofesionales</small>
+      </span>
+    </a>
+
+    <!-- enlaces del menú, el de la página actual lleva aria-current="page" -->
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <span class="sidebar-grupo">General</span>
+      <a href="../dashboard.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Panel
+      </a>
+
+      <span class="sidebar-grupo">Gestión</span>
+      <a href="empresas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h4a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></svg>
+        Empresas y convenios
+      </a>
+      <a href="estudiantes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Estudiantes
+      </a>
+      <a href="asignaciones.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+        Asignaciones
+      </a>
+      <a href="registro-horas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Registro de horas
+      </a>
+      <a href="reportes.html" aria-current="page">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        Reportes
+      </a>
+    </nav>
+
+    <!-- pie del menú -->
+    <div class="sidebar-pie">
+      <p>Gestión de Prácticas</p>
+      <p>UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+  </aside>
+
+  <!-- fondo oscuro que tapa la página cuando el menú se abre en celular -->
+  <div class="sidebar-fondo" id="sidebarFondo" aria-hidden="true"></div>
+
+  <div class="app-contenido">
+
+    <!-- barra de arriba: botón ☰, título, usuario y cerrar sesión -->
+    <header class="topbar">
+      <button type="button" class="boton-menu" id="botonMenu" aria-controls="sidebar" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <p class="topbar-titulo">Reportes y validación</p>
+
+      <div class="topbar-usuario">
+        <span class="avatar" data-usuario-iniciales aria-hidden="true">CD</span>
+        <span class="topbar-datos">
+          <strong data-usuario-nombre>Coordinación de Prácticas</strong>
+          <small data-usuario-rol>Coordinador</small>
+        </span>
+        <a class="boton boton-secundario boton-chico" href="../index.html" data-cerrar-sesion>Cerrar sesión</a>
+      </div>
+    </header>
+
+    <!-- contenido de la página -->
+    <main class="contenido">
+
+      <!-- título, migas de pan y botones de la página -->
+      <div class="pagina-cabecera">
+        <div>
+          <h1 class="titulo-pagina">Reportes y validación</h1>
+          <nav class="migas" aria-label="Migas de pan"><a href="../dashboard.html">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Reportes y validación</span></nav>
+          <p class="subtitulo">
+            Revisa las horas cumplidas por empresa y aprueba o no aprueba los reportes de prácticas.
+          </p>
+        </div>
+        <div class="pagina-acciones">
+          <a class="boton boton-secundario" href="registro-horas.html">Ver horas</a>
+          <button type="button" class="boton" data-imprimir>
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+
+      <p class="solo-impresion">
+        Reporte de validación de prácticas preprofesionales · Periodo 2026-2
+      </p>
+
+      <!-- tarjetas con los números resumen -->
+      <div class="rejilla-tarjetas">
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Reportes recibidos</span>
+          <span class="tarjeta-valor">6</span>
+          <span class="tarjeta-nota">Periodo 2026-2</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Aprobadas</span>
+          <span class="tarjeta-valor">1</span>
+          <span class="tarjeta-nota positivo">17 % del total</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Pendientes</span>
+          <span class="tarjeta-valor">3</span>
+          <span class="tarjeta-nota alerta">Requieren revisión</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">No aprobadas</span>
+          <span class="tarjeta-valor">2</span>
+          <span class="tarjeta-nota negativo">Con observaciones</span>
+        </article>
+      </div>
+
+      <!-- panel: bandeja de validación -->
+      <section class="panel">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">Bandeja de validación</h2>
+          <span class="texto-suave">Periodo 2026-2</span>
+        </div>
+
+        <!-- buscador y filtros (app.js filtra las filas de la tabla) -->
+        <form class="barra" data-filtro-tabla="tablaReportes" data-filtro-contador="contadorReportes"
+              data-filtro-nombre="reportes">
+          <input type="search" placeholder="Buscar por estudiante"
+                 aria-label="Buscar reporte por estudiante">
+
+          <select aria-label="Filtrar por empresa">
+            <option value="">Todas las empresas</option>
+            <option>Banco Pichincha C.A.</option>
+            <option>Corporación Favorita C.A.</option>
+            <option>Cervecería Nacional CN S.A.</option>
+            <option>Clínica Kennedy S.A.</option>
+            <option>Tecnología Digital S.A.</option>
+            <option>Industrias del Pacífico</option>
+          </select>
+
+          <button type="submit" class="boton boton-secundario">Buscar</button>
+        </form>
+
+        <div class="estado-formulario" id="mensajeReportes" role="status"></div>
+
+        <!-- tabla de reportes -->
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">N.º</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Empresa</th>
+                <th scope="col">Horas cumplidas</th>
+                <th scope="col">Cumplimiento</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- filas de ejemplo, app.js maneja aprobar/rechazar con data-validar -->
+            <tbody id="tablaReportes">
+              <tr>
+                <td>1</td>
+                <td>Mendoza Vera Carlos Andrés</td>
+                <td>Banco Pichincha C.A.</td>
+                <td>150 / 240 h</td>
+                <td>62 %</td>
+                <td><span class="etiqueta etiqueta-amarilla">Pendiente</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico"
+                            data-validar="aprobado" data-etiqueta="Aprobada">Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico"
+                            data-validar="rechazado" data-etiqueta="No aprobada">No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Zambrano Loor María Fernanda</td>
+                <td>Corporación Favorita C.A.</td>
+                <td>210 / 240 h</td>
+                <td>88 %</td>
+                <td><span class="etiqueta etiqueta-amarilla">Pendiente</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico"
+                            data-validar="aprobado" data-etiqueta="Aprobada">Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico"
+                            data-validar="rechazado" data-etiqueta="No aprobada">No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Pita Cedeño José Luis</td>
+                <td>Cervecería Nacional CN S.A.</td>
+                <td>96 / 240 h</td>
+                <td>40 %</td>
+                <td><span class="etiqueta etiqueta-amarilla">Pendiente</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico"
+                            data-validar="aprobado" data-etiqueta="Aprobada">Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico"
+                            data-validar="rechazado" data-etiqueta="No aprobada">No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Quishpe Toapanta Luis Miguel</td>
+                <td>Tecnología Digital S.A.</td>
+                <td>240 / 240 h</td>
+                <td>100 %</td>
+                <td><span class="etiqueta etiqueta-verde">Aprobada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" disabled>Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico" disabled>No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Andrade Salinas Daniela Estefanía</td>
+                <td>Industrias del Pacífico</td>
+                <td>152 / 240 h</td>
+                <td>63 %</td>
+                <td><span class="etiqueta etiqueta-roja">No aprobada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" disabled>Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico" disabled>No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Vélez Macías Ana Belén</td>
+                <td>Clínica Kennedy S.A.</td>
+                <td>120 / 240 h</td>
+                <td>50 %</td>
+                <td><span class="etiqueta etiqueta-roja">No aprobada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" disabled>Aprobada</button>
+                    <button type="button" class="boton boton-peligro boton-chico" disabled>No aprobada</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- cuántas filas se están viendo -->
+        <p class="pie-tabla" id="contadorReportes">Mostrando 6 de 6 reportes.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- js general: menú, sesión, filtros, ventanas y botones de las tablas -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

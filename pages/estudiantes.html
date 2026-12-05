@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudiantes – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-marca" href="../dashboard.html">
+      <img src="../img/logo.png" alt="" width="38" height="38">
+      <span>
+        <strong>Prácticas</strong>
+        <small>Preprofesionales</small>
+      </span>
+    </a>
+
+    <!-- enlaces del menú, el de la página actual lleva aria-current="page" -->
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <span class="sidebar-grupo">General</span>
+      <a href="../dashboard.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Panel
+      </a>
+
+      <span class="sidebar-grupo">Gestión</span>
+      <a href="empresas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h4a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></svg>
+        Empresas y convenios
+      </a>
+      <a href="estudiantes.html" aria-current="page">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Estudiantes
+      </a>
+      <a href="asignaciones.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+        Asignaciones
+      </a>
+      <a href="registro-horas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Registro de horas
+      </a>
+      <a href="reportes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        Reportes
+      </a>
+    </nav>
+
+    <!-- pie del menú -->
+    <div class="sidebar-pie">
+      <p>Gestión de Prácticas</p>
+      <p>UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+  </aside>
+
+  <!-- fondo oscuro que tapa la página cuando el menú se abre en celular -->
+  <div class="sidebar-fondo" id="sidebarFondo" aria-hidden="true"></div>
+
+  <div class="app-contenido">
+
+    <!-- barra de arriba: botón ☰, título, usuario y cerrar sesión -->
+    <header class="topbar">
+      <button type="button" class="boton-menu" id="botonMenu" aria-controls="sidebar" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <p class="topbar-titulo">Estudiantes</p>
+
+      <div class="topbar-usuario">
+        <span class="avatar" data-usuario-iniciales aria-hidden="true">CD</span>
+        <span class="topbar-datos">
+          <strong data-usuario-nombre>Coordinación de Prácticas</strong>
+          <small data-usuario-rol>Coordinador</small>
+        </span>
+        <a class="boton boton-secundario boton-chico" href="../index.html" data-cerrar-sesion>Cerrar sesión</a>
+      </div>
+    </header>
+
+    <!-- contenido de la página -->
+    <main class="contenido">
+
+      <!-- título, migas de pan y botones de la página -->
+      <div class="pagina-cabecera">
+        <div>
+          <h1 class="titulo-pagina">Estudiantes</h1>
+          <nav class="migas" aria-label="Migas de pan"><a href="../dashboard.html">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Estudiantes</span></nav>
+          <p class="subtitulo">
+            Busca por cédula o nombre, registra nuevos estudiantes y revisa su información académica.
+          </p>
+        </div>
+        <div class="pagina-acciones">
+          <a class="boton boton-secundario" href="asignaciones.html">Ver asignaciones</a>
+          <a class="boton" href="estudiante-form.html">Nuevo estudiante</a>
+        </div>
+      </div>
+
+      <!-- panel: estudiantes registrados -->
+      <section class="panel">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">Estudiantes registrados</h2>
+          <span class="texto-suave">Periodo académico 2026-2</span>
+        </div>
+
+        <!-- buscador y filtros (app.js filtra las filas de la tabla) -->
+        <form class="barra" data-filtro-tabla="tablaEstudiantes" data-filtro-contador="contadorEstudiantes">
+          <input type="search" name="buscar" placeholder="Buscar por cédula o nombre"
+                 aria-label="Buscar estudiante por cédula o nombre">
+
+          <select name="carrera" aria-label="Filtrar por carrera">
+            <option value="">Todas las carreras</option>
+            <option>Ingeniería en Software</option>
+            <option>Administración de Empresas</option>
+            <option>Contabilidad y Auditoría</option>
+            <option>Diseño Gráfico</option>
+          </select>
+
+          <select name="estado" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option>Activo</option>
+            <option>Inactivo</option>
+          </select>
+
+          <button type="submit" class="boton boton-secundario">Buscar</button>
+        </form>
+
+        <!-- tabla de estudiantes -->
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">N.º</th>
+                <th scope="col">Cédula</th>
+                <th scope="col">Apellidos y nombres</th>
+                <th scope="col">Carrera</th>
+                <th scope="col">Ciclo</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- filas de ejemplo, los data-* guardan lo que muestra la ventana de detalle -->
+            <tbody id="tablaEstudiantes">
+              <tr data-correo="cmendoza@universidad.edu.ec" data-telefono="0991234567" data-empresa="Banco Pichincha C.A." data-tutor="María Fernanda Cevallos" data-convenio="CON-2026-001" data-modalidad="Presencial" data-horario="Lunes a viernes · 08h00 a 13h00" data-horas="150" data-porcentaje="62">
+                <td>1</td>
+                <td>0912345678</td>
+                <td>Mendoza Vera Carlos Andrés</td>
+                <td>Ingeniería en Software</td>
+                <td>8.º</td>
+                <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0912345678&apellidos=Mendoza%20Vera&nombres=Carlos%20Andr%C3%A9s&carrera=Ingenier%C3%ADa%20en%20Software&ciclo=8.%C2%BA&estado=Activo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-correo="mzambrano@universidad.edu.ec" data-telefono="0982345671" data-empresa="Corporación Favorita C.A." data-tutor="Jorge Luis Andrade" data-convenio="CON-2026-002" data-modalidad="Presencial" data-horario="Lunes a viernes · 07h00 a 12h00" data-horas="210" data-porcentaje="88">
+                <td>2</td>
+                <td>0923456789</td>
+                <td>Zambrano Loor María Fernanda</td>
+                <td>Administración de Empresas</td>
+                <td>7.º</td>
+                <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0923456789&apellidos=Zambrano%20Loor&nombres=Mar%C3%ADa%20Fernanda&carrera=Administraci%C3%B3n%20de%20Empresas&ciclo=7.%C2%BA&estado=Activo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-correo="jpita@universidad.edu.ec" data-telefono="0973456782" data-empresa="Cervecería Nacional CN S.A. (asignación cambiada)" data-tutor="Patricia Salazar" data-convenio="CON-2026-003" data-modalidad="Presencial" data-horario="Martes a sábado · 08h00 a 13h00" data-horas="96" data-porcentaje="40">
+                <td>3</td>
+                <td>0934567890</td>
+                <td>Pita Cedeño José Luis</td>
+                <td>Contabilidad y Auditoría</td>
+                <td>9.º</td>
+                <td><span class="etiqueta etiqueta-roja">Inactivo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0934567890&apellidos=Pita%20Cede%C3%B1o&nombres=Jos%C3%A9%20Luis&carrera=Contabilidad%20y%20Auditor%C3%ADa&ciclo=9.%C2%BA&estado=Inactivo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-correo="avelez@universidad.edu.ec" data-telefono="0964567893" data-empresa="Clínica Kennedy S.A. (asignación anulada)" data-tutor="—" data-convenio="CON-2026-004" data-modalidad="—" data-horario="—" data-horas="120" data-porcentaje="50">
+                <td>4</td>
+                <td>0945678901</td>
+                <td>Vélez Macías Ana Belén</td>
+                <td>Diseño Gráfico</td>
+                <td>6.º</td>
+                <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0945678901&apellidos=V%C3%A9lez%20Mac%C3%ADas&nombres=Ana%20Bel%C3%A9n&carrera=Dise%C3%B1o%20Gr%C3%A1fico&ciclo=6.%C2%BA&estado=Activo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-correo="lquishpe@universidad.edu.ec" data-telefono="0955678904" data-empresa="Tecnología Digital S.A." data-tutor="Ricardo Paredes" data-convenio="CON-2026-005" data-modalidad="Híbrida" data-horario="Lunes a viernes · 09h00 a 14h00" data-horas="240" data-porcentaje="100">
+                <td>5</td>
+                <td>0956789012</td>
+                <td>Quishpe Toapanta Luis Miguel</td>
+                <td>Ingeniería en Software</td>
+                <td>9.º</td>
+                <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0956789012&apellidos=Quishpe%20Toapanta&nombres=Luis%20Miguel&carrera=Ingenier%C3%ADa%20en%20Software&ciclo=9.%C2%BA&estado=Activo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-correo="dandrade@universidad.edu.ec" data-telefono="0946789015" data-empresa="Industrias del Pacífico S.A. (asignación cambiada)" data-tutor="Carolina Mera" data-convenio="CON-2026-006" data-modalidad="Presencial" data-horario="Lunes a viernes · 08h00 a 13h00" data-horas="152" data-porcentaje="63">
+                <td>6</td>
+                <td>0967890123</td>
+                <td>Andrade Salinas Daniela Estefanía</td>
+                <td>Administración de Empresas</td>
+                <td>8.º</td>
+                <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-ver-detalle>Ver detalle</button>
+                    <a class="boton boton-secundario boton-chico" href="estudiante-form.html?cedula=0967890123&apellidos=Andrade%20Salinas&nombres=Daniela%20Estefan%C3%ADa&carrera=Administraci%C3%B3n%20de%20Empresas&ciclo=8.%C2%BA&estado=Activo">Editar</a>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- cuántas filas se están viendo -->
+        <p class="pie-tabla" id="contadorEstudiantes">Mostrando 6 de 6 registros.</p>
+      </section>
+
+      <!-- ventana con el detalle del estudiante, app.js la llena con los data-* de la fila -->
+      <dialog class="modal modal-compacto" id="detalleEstudiante" aria-labelledby="tituloDetalle">
+        <div class="panel">
+          <div class="panel-cabecera">
+            <h2 class="panel-titulo" id="tituloDetalle">Detalle del estudiante</h2>
+            <button type="button" class="boton boton-secundario boton-chico" data-cerrar-modal>Cerrar</button>
+          </div>
+
+          <!-- lista de datos (nombre y valor) -->
+          <dl class="lista-datos">
+            <dt>Cédula</dt>               <dd data-detalle="cedula"></dd>
+            <dt>Apellidos y nombres</dt>  <dd data-detalle="nombre"></dd>
+            <dt>Correo institucional</dt> <dd data-detalle="correo"></dd>
+            <dt>Teléfono</dt>             <dd data-detalle="telefono"></dd>
+            <dt>Carrera</dt>              <dd data-detalle="carrera"></dd>
+            <dt>Ciclo</dt>                <dd data-detalle="ciclo"></dd>
+            <dt>Estado</dt>               <dd><span class="etiqueta" data-detalle="estado"></span></dd>
+          </dl>
+
+          <hr class="separador">
+
+          <h3 class="titulo-seccion">Práctica actual</h3>
+          <p class="subtitulo">Información de la asignación del estudiante seleccionado.</p>
+
+          <!-- lista de datos (nombre y valor) -->
+          <dl class="lista-datos compacta">
+            <dt>Empresa</dt>    <dd data-detalle="empresa"></dd>
+            <dt>Tutor</dt>      <dd data-detalle="tutor"></dd>
+            <dt>Periodo</dt>    <dd data-detalle="periodo"></dd>
+            <dt>Convenio</dt>   <dd data-detalle="convenio"></dd>
+            <dt>Modalidad</dt>  <dd data-detalle="modalidad"></dd>
+            <dt>Horario</dt>    <dd data-detalle="horario"></dd>
+          </dl>
+
+          <hr class="separador">
+
+          <h3 class="titulo-seccion">Avance de horas</h3>
+
+          <div class="progreso-fila">
+            <div class="progreso-datos">
+              <strong data-detalle="horasTexto"></strong>
+              <span data-detalle="porcentaje"></span>
+            </div>
+            <!-- barra de avance de horas -->
+            <progress class="progreso progreso-verde" value="0" max="240" data-detalle="progreso"
+                      aria-label="Horas aprobadas del estudiante"></progress>
+          </div>
+
+          <!-- botones del formulario -->
+          <div class="acciones-form">
+            <a class="boton boton-secundario" href="estudiante-form.html" data-detalle-editar>Editar datos</a>
+            <a class="boton" href="asignaciones.html">Ver asignación</a>
+          </div>
+        </div>
+      </dialog>
+
+    </main>
+  </div>
+
+  <!-- js general: menú, sesión, filtros, ventanas y botones de las tablas -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

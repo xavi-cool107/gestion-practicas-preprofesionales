@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de horas – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-marca" href="../dashboard.html">
+      <img src="../img/logo.png" alt="" width="38" height="38">
+      <span>
+        <strong>Prácticas</strong>
+        <small>Preprofesionales</small>
+      </span>
+    </a>
+
+    <!-- enlaces del menú, el de la página actual lleva aria-current="page" -->
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <span class="sidebar-grupo">General</span>
+      <a href="../dashboard.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Panel
+      </a>
+
+      <span class="sidebar-grupo">Gestión</span>
+      <a href="empresas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h4a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></svg>
+        Empresas y convenios
+      </a>
+      <a href="estudiantes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Estudiantes
+      </a>
+      <a href="asignaciones.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+        Asignaciones
+      </a>
+      <a href="registro-horas.html" aria-current="page">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Registro de horas
+      </a>
+      <a href="reportes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        Reportes
+      </a>
+    </nav>
+
+    <!-- pie del menú -->
+    <div class="sidebar-pie">
+      <p>Gestión de Prácticas</p>
+      <p>UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+  </aside>
+
+  <!-- fondo oscuro que tapa la página cuando el menú se abre en celular -->
+  <div class="sidebar-fondo" id="sidebarFondo" aria-hidden="true"></div>
+
+  <div class="app-contenido">
+
+    <!-- barra de arriba: botón ☰, título, usuario y cerrar sesión -->
+    <header class="topbar">
+      <button type="button" class="boton-menu" id="botonMenu" aria-controls="sidebar" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <p class="topbar-titulo">Registro de horas</p>
+
+      <div class="topbar-usuario">
+        <span class="avatar" data-usuario-iniciales aria-hidden="true">CD</span>
+        <span class="topbar-datos">
+          <strong data-usuario-nombre>Coordinación de Prácticas</strong>
+          <small data-usuario-rol>Coordinador</small>
+        </span>
+        <a class="boton boton-secundario boton-chico" href="../index.html" data-cerrar-sesion>Cerrar sesión</a>
+      </div>
+    </header>
+
+    <!-- contenido de la página -->
+    <main class="contenido">
+
+      <!-- título, migas de pan y botones de la página -->
+      <div class="pagina-cabecera">
+        <div>
+          <h1 class="titulo-pagina">Registro de horas</h1>
+          <nav class="migas" aria-label="Migas de pan"><a href="../dashboard.html">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Registro de horas</span></nav>
+          <p class="subtitulo">
+            Controla las horas requeridas, acumuladas y faltantes de la práctica preprofesional.
+          </p>
+        </div>
+        <div class="pagina-acciones">
+          <a class="boton boton-secundario" href="asignaciones.html">Ver asignaciones</a>
+          <button type="button" class="boton" data-abrir-modal="formHoras">Registrar horas</button>
+        </div>
+      </div>
+
+      <!-- aquí salen los avisos (guardado, eliminado...) -->
+      <div class="estado-pagina" id="mensajeHoras" role="status"></div>
+
+      <!-- tarjetas con los números resumen -->
+      <div class="rejilla-tarjetas">
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Horas requeridas</span>
+          <span class="tarjeta-valor">240</span>
+          <span class="tarjeta-nota">Total del periodo 2026-2</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Horas acumuladas</span>
+          <span class="tarjeta-valor">150</span>
+          <span class="tarjeta-nota positivo">62 % del requisito</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Horas faltantes</span>
+          <span class="tarjeta-valor">90</span>
+          <span class="tarjeta-nota alerta">18 h pendientes de validación</span>
+        </article>
+      </div>
+
+        <!-- panel: avance de la práctica -->
+        <section class="panel">
+          <div class="panel-cabecera">
+            <h2 class="panel-titulo">Avance de la práctica</h2>
+          </div>
+
+          <div class="progreso-fila">
+            <div class="progreso-datos">
+              <strong>Mendoza Vera Carlos Andrés</strong>
+              <span>150 / 240 h</span>
+            </div>
+            <!-- barra de avance de horas -->
+            <progress class="progreso progreso-verde" value="150" max="240"
+                      aria-label="Avance de horas de Mendoza Vera Carlos Andrés">62 %</progress>
+          </div>
+
+          <div class="progreso-fila">
+            <div class="progreso-datos">
+              <strong>Zambrano Loor María Fernanda</strong>
+              <span>210 / 240 h</span>
+            </div>
+            <!-- barra de avance de horas -->
+            <progress class="progreso progreso-verde" value="210" max="240"
+                      aria-label="Avance de horas de Zambrano Loor María Fernanda">88 %</progress>
+          </div>
+
+          <div class="progreso-fila">
+            <div class="progreso-datos">
+              <strong>Pita Cedeño José Luis</strong>
+              <span>96 / 240 h</span>
+            </div>
+            <!-- barra de avance de horas -->
+            <progress class="progreso progreso-amarilla" value="96" max="240"
+                      aria-label="Avance de horas de Pita Cedeño José Luis">40 %</progress>
+          </div>
+
+          <p class="pie-tabla">
+            Las horas pendientes se suman al avance cuando el tutor las valida.
+          </p>
+        </section>
+
+      <!-- panel: historial de horas -->
+      <section class="panel">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">Historial de horas</h2>
+          <span class="texto-suave">Periodo 2026-2</span>
+        </div>
+
+        <!-- buscador y filtros (app.js filtra las filas de la tabla) -->
+        <form class="barra" data-filtro-tabla="tablaHoras" data-filtro-contador="contadorHoras">
+          <input type="search" placeholder="Buscar por estudiante, empresa o actividad"
+                 aria-label="Buscar registro de horas">
+
+          <select aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option>Aprobado</option>
+            <option>Pendiente</option>
+            <option>Rechazado</option>
+          </select>
+
+          <button type="submit" class="boton boton-secundario">Buscar</button>
+        </form>
+
+        <!-- tabla de horas registradas -->
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">N.º</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Empresa</th>
+                <th scope="col">Actividad</th>
+                <th scope="col">Horas</th>
+                <th scope="col">Estado</th>
+                 <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- filas de ejemplo, data-campos guarda los datos que se cargan al editar -->
+            <tbody id="tablaHoras">
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Mendoza Vera Carlos Andrés&quot;, &quot;fechaHoras&quot;: &quot;2026-11-24&quot;, &quot;horasCantidad&quot;: &quot;8&quot;, &quot;actividadHoras&quot;: &quot;Mantenimiento de los módulos del core bancario&quot;}">
+                <td>1</td>
+                <td>24 nov 2026</td>
+                <td>Mendoza Vera Carlos Andrés</td>
+                <td>Banco Pichincha C.A.</td>
+                <td>Mantenimiento de los módulos del core bancario</td>
+                <td>8 h</td>
+                <td><span class="etiqueta etiqueta-verde">Aprobado</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Zambrano Loor María Fernanda&quot;, &quot;fechaHoras&quot;: &quot;2026-11-23&quot;, &quot;horasCantidad&quot;: &quot;8&quot;, &quot;actividadHoras&quot;: &quot;Control de inventario en la bodega central&quot;}">
+                <td>2</td>
+                <td>23 nov 2026</td>
+                <td>Zambrano Loor María Fernanda</td>
+                <td>Corporación Favorita C.A.</td>
+                <td>Control de inventario en la bodega central</td>
+                <td>8 h</td>
+                <td><span class="etiqueta etiqueta-verde">Aprobado</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Pita Cedeño José Luis&quot;, &quot;fechaHoras&quot;: &quot;2026-11-22&quot;, &quot;horasCantidad&quot;: &quot;6&quot;, &quot;actividadHoras&quot;: &quot;Apoyo en la línea de envasado&quot;}">
+                <td>3</td>
+                <td>22 nov 2026</td>
+                <td>Pita Cedeño José Luis</td>
+                <td>Cervecería Nacional CN S.A.</td>
+                <td>Apoyo en la línea de envasado</td>
+                <td>6 h</td>
+                <td><span class="etiqueta etiqueta-amarilla">Pendiente</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Quishpe Toapanta Luis Miguel&quot;, &quot;fechaHoras&quot;: &quot;2026-11-21&quot;, &quot;horasCantidad&quot;: &quot;8&quot;, &quot;actividadHoras&quot;: &quot;Pruebas de la aplicación móvil de clientes&quot;}">
+                <td>4</td>
+                <td>21 nov 2026</td>
+                <td>Quishpe Toapanta Luis Miguel</td>
+                <td>Tecnología Digital S.A.</td>
+                <td>Pruebas de la aplicación móvil de clientes</td>
+                <td>8 h</td>
+                <td><span class="etiqueta etiqueta-verde">Aprobado</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Mendoza Vera Carlos Andrés&quot;, &quot;fechaHoras&quot;: &quot;2026-11-20&quot;, &quot;horasCantidad&quot;: &quot;4&quot;, &quot;actividadHoras&quot;: &quot;Documentación de la API de pagos&quot;}">
+                <td>5</td>
+                <td>20 nov 2026</td>
+                <td>Mendoza Vera Carlos Andrés</td>
+                <td>Banco Pichincha C.A.</td>
+                <td>Documentación de la API de pagos</td>
+                <td>4 h</td>
+                <td><span class="etiqueta etiqueta-amarilla">Pendiente</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Andrade Salinas Daniela Estefanía&quot;, &quot;fechaHoras&quot;: &quot;2026-11-19&quot;, &quot;horasCantidad&quot;: &quot;5&quot;, &quot;actividadHoras&quot;: &quot;Registro de producción diaria&quot;}">
+                <td>6</td>
+                <td>19 nov 2026</td>
+                <td>Andrade Salinas Daniela Estefanía</td>
+                <td>Industrias del Pacífico</td>
+                <td>Registro de producción diaria</td>
+                <td>5 h</td>
+                <td><span class="etiqueta etiqueta-roja">Rechazado</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteHoras&quot;: &quot;Zambrano Loor María Fernanda&quot;, &quot;fechaHoras&quot;: &quot;2026-11-18&quot;, &quot;horasCantidad&quot;: &quot;4&quot;, &quot;actividadHoras&quot;: &quot;Capacitación en normas de inocuidad&quot;}">
+                <td>7</td>
+                <td>18 nov 2026</td>
+                <td>Zambrano Loor María Fernanda</td>
+                <td>Corporación Favorita C.A.</td>
+                <td>Capacitación en normas de inocuidad</td>
+                <td>4 h</td>
+                <td><span class="etiqueta etiqueta-verde">Aprobado</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formHoras">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- cuántas filas se están viendo -->
+        <p class="pie-tabla" id="contadorHoras">Mostrando 7 de 7 registros.</p>
+      </section>
+
+      <!-- ventana para registrar o editar horas -->
+      <dialog class="modal modal-compacto" id="formHoras" aria-labelledby="tituloHoras"
+              data-titulo-nuevo="Registrar horas" data-titulo-editar="Editar registro de horas">
+        <div class="panel">
+          <div class="panel-cabecera">
+            <h2 class="panel-titulo" id="tituloHoras" data-titulo>Registrar horas</h2>
+            <button type="button" class="boton boton-secundario boton-chico" data-cerrar-modal>Cerrar</button>
+          </div>
+          <!-- al enviar solo muestra el aviso, todavía no guarda (datos de ejemplo) -->
+          <form class="formulario" data-demo="mensajeHoras"
+                data-mensaje="Registro de horas guardado correctamente (datos de ejemplo)."
+                data-mensaje-editar="Registro de horas actualizado correctamente (datos de ejemplo).">
+
+                        <div class="campo completo">
+              <label for="estudianteHoras">Estudiante <span class="campo-obligatorio">*</span></label>
+              <select id="estudianteHoras" name="estudiante" required>
+                <option value="">Selecciona un estudiante</option>
+                <option>Mendoza Vera Carlos Andrés</option>
+                <option>Zambrano Loor María Fernanda</option>
+                <option>Pita Cedeño José Luis</option>
+                <option>Quishpe Toapanta Luis Miguel</option>
+                <option>Andrade Salinas Daniela Estefanía</option>
+              </select>
+              <span class="ayuda">No se listan estudiantes con asignación anulada.</span>
+            </div>
+            <div class="campo">
+              <label for="fechaHoras">Fecha <span class="campo-obligatorio">*</span></label>
+              <input type="date" id="fechaHoras" name="fecha" required>
+            </div>
+
+            <div class="campo">
+              <label for="horasCantidad">Horas trabajadas <span class="campo-obligatorio">*</span></label>
+              <!-- máximo 8 horas por día -->
+              <input type="number" id="horasCantidad" name="horas"
+                     min="1" max="8" step="1" placeholder="6" required>
+              <span class="ayuda">Máximo 8 horas por día.</span>
+            </div>
+
+            <div class="campo completo">
+              <label for="actividadHoras">Actividad realizada <span class="campo-obligatorio">*</span></label>
+              <input type="text" id="actividadHoras" name="actividad"
+                     placeholder="Ej.: Desarrollo de módulo de reportes" required>
+              <span class="ayuda">El registro queda pendiente hasta que el tutor lo valide.</span>
+            </div>
+
+            <!-- botones del formulario -->
+            <div class="acciones-form">
+              <button type="button" class="boton boton-secundario" data-cerrar-modal>Cancelar</button>
+              <button type="submit" class="boton">Guardar registro</button>
+            </div>
+
+          <p class="nota-obligatoria"><span class="campo-obligatorio">*</span> Campo obligatorio</p>
+          </form>
+        </div>
+      </dialog>
+
+    </main>
+  </div>
+
+  <!-- js general: menú, sesión, filtros, ventanas y botones de las tablas -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asignaciones – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-marca" href="../dashboard.html">
+      <img src="../img/logo.png" alt="" width="38" height="38">
+      <span>
+        <strong>Prácticas</strong>
+        <small>Preprofesionales</small>
+      </span>
+    </a>
+
+    <!-- enlaces del menú, el de la página actual lleva aria-current="page" -->
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <span class="sidebar-grupo">General</span>
+      <a href="../dashboard.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Panel
+      </a>
+
+      <span class="sidebar-grupo">Gestión</span>
+      <a href="empresas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h4a2 2 0 0 1 2 2v10"/><path d="M9 7h2M9 11h2M9 15h2"/></svg>
+        Empresas y convenios
+      </a>
+      <a href="estudiantes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Estudiantes
+      </a>
+      <a href="asignaciones.html" aria-current="page">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/></svg>
+        Asignaciones
+      </a>
+      <a href="registro-horas.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Registro de horas
+      </a>
+      <a href="reportes.html">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        Reportes
+      </a>
+    </nav>
+
+    <!-- pie del menú -->
+    <div class="sidebar-pie">
+      <p>Gestión de Prácticas</p>
+      <p>UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+  </aside>
+
+  <!-- fondo oscuro que tapa la página cuando el menú se abre en celular -->
+  <div class="sidebar-fondo" id="sidebarFondo" aria-hidden="true"></div>
+
+  <div class="app-contenido">
+
+    <!-- barra de arriba: botón ☰, título, usuario y cerrar sesión -->
+    <header class="topbar">
+      <button type="button" class="boton-menu" id="botonMenu" aria-controls="sidebar" aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <p class="topbar-titulo">Asignaciones</p>
+
+      <div class="topbar-usuario">
+        <span class="avatar" data-usuario-iniciales aria-hidden="true">CD</span>
+        <span class="topbar-datos">
+          <strong data-usuario-nombre>Coordinación de Prácticas</strong>
+          <small data-usuario-rol>Coordinador</small>
+        </span>
+        <a class="boton boton-secundario boton-chico" href="../index.html" data-cerrar-sesion>Cerrar sesión</a>
+      </div>
+    </header>
+
+    <!-- contenido de la página -->
+    <main class="contenido">
+
+      <!-- título, migas de pan y botones de la página -->
+      <div class="pagina-cabecera">
+        <div>
+          <h1 class="titulo-pagina">Asignaciones de prácticas</h1>
+          <nav class="migas" aria-label="Migas de pan"><a href="../dashboard.html">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Asignaciones</span></nav>
+          <p class="subtitulo">
+            Vincula a cada estudiante con una empresa que tenga convenio vigente y controla el estado de su práctica.
+          </p>
+        </div>
+        <div class="pagina-acciones">
+          <a class="boton boton-secundario" href="empresas.html">Ver convenios</a>
+          <button type="button" class="boton" data-abrir-modal="formAsignacion">Nueva asignación</button>
+        </div>
+      </div>
+
+      <!-- aquí salen los avisos (guardado, eliminado...) -->
+      <div class="estado-pagina" id="mensajeAsignaciones" role="status"></div>
+
+      <!-- tarjetas con los números resumen -->
+      <div class="rejilla-tarjetas">
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Asignaciones activas</span>
+          <span class="tarjeta-valor">3</span>
+          <span class="tarjeta-nota positivo">Estudiantes en curso</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Cambiadas</span>
+          <span class="tarjeta-valor">2</span>
+          <span class="tarjeta-nota alerta">Con cambio de empresa</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Anuladas</span>
+          <span class="tarjeta-valor">1</span>
+          <span class="tarjeta-nota negativo">Requiere revisión</span>
+        </article>
+
+        <article class="tarjeta tarjeta-kpi">
+          <span class="tarjeta-titulo">Horas requeridas</span>
+          <span class="tarjeta-valor">1 440</span>
+          <span class="tarjeta-nota">Total del periodo 2026-2</span>
+        </article>
+      </div>
+
+      <!-- panel: asignaciones registradas -->
+      <section class="panel">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">Asignaciones registradas</h2>
+          <span class="texto-suave">Periodo 2026-2</span>
+        </div>
+
+        <!-- buscador y filtros (app.js filtra las filas de la tabla) -->
+        <form class="barra" data-filtro-tabla="tablaAsignaciones" data-filtro-contador="contadorAsignaciones">
+          <input type="search" placeholder="Buscar por estudiante, empresa o convenio"
+                 aria-label="Buscar asignación">
+
+          <select aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option>Activa</option>
+            <option>Cambiada</option>
+            <option>Anulada</option>
+          </select>
+
+          <button type="submit" class="boton boton-secundario">Buscar</button>
+        </form>
+
+        <!-- tabla de asignaciones -->
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">N.º</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Empresa</th>
+                <th scope="col">Convenio</th>
+                <th scope="col">Fecha de inicio</th>
+                <th scope="col">Horas</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <!-- filas de ejemplo, data-campos guarda los datos que se cargan al editar -->
+            <tbody id="tablaAsignaciones">
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Mendoza Vera Carlos Andrés&quot;, &quot;empresaAsignacion&quot;: &quot;Banco Pichincha C.A.&quot;, &quot;inicioAsignacion&quot;: &quot;2026-03-02&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>1</td>
+                <td>Mendoza Vera Carlos Andrés</td>
+                <td>Banco Pichincha C.A.</td>
+                <td>CON-2026-001</td>
+                <td>2026-03-02</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-verde">Activa</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-cambiar-fila>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-anular-fila>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Zambrano Loor María Fernanda&quot;, &quot;empresaAsignacion&quot;: &quot;Corporación Favorita C.A.&quot;, &quot;inicioAsignacion&quot;: &quot;2026-03-09&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>2</td>
+                <td>Zambrano Loor María Fernanda</td>
+                <td>Corporación Favorita C.A.</td>
+                <td>CON-2026-002</td>
+                <td>2026-03-09</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-verde">Activa</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-cambiar-fila>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-anular-fila>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Pita Cedeño José Luis&quot;, &quot;empresaAsignacion&quot;: &quot;Cervecería Nacional CN S.A.&quot;, &quot;inicioAsignacion&quot;: &quot;2026-04-06&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>3</td>
+                <td>Pita Cedeño José Luis</td>
+                <td>Cervecería Nacional CN S.A.</td>
+                <td>CON-2026-003</td>
+                <td>2026-04-06</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-amarilla">Cambiada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-cambiar-fila>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-anular-fila>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Vélez Macías Ana Belén&quot;, &quot;empresaAsignacion&quot;: &quot;Clínica Kennedy S.A.&quot;, &quot;inicioAsignacion&quot;: &quot;2026-04-13&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>4</td>
+                <td>Vélez Macías Ana Belén</td>
+                <td>Clínica Kennedy S.A.</td>
+                <td>CON-2026-004</td>
+                <td>2026-04-13</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-roja">Anulada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" disabled>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" disabled>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion" disabled>Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Quishpe Toapanta Luis Miguel&quot;, &quot;empresaAsignacion&quot;: &quot;Tecnología Digital S.A.&quot;, &quot;inicioAsignacion&quot;: &quot;2026-04-20&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>5</td>
+                <td>Quishpe Toapanta Luis Miguel</td>
+                <td>Tecnología Digital S.A.</td>
+                <td>CON-2026-005</td>
+                <td>2026-04-20</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-verde">Activa</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-cambiar-fila>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-anular-fila>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-campos="{&quot;estudianteAsignacion&quot;: &quot;Andrade Salinas Daniela Estefanía&quot;, &quot;empresaAsignacion&quot;: &quot;Industrias del Pacífico&quot;, &quot;inicioAsignacion&quot;: &quot;2026-05-04&quot;, &quot;horasAsignacion&quot;: &quot;240&quot;}">
+                <td>6</td>
+                <td>Andrade Salinas Daniela Estefanía</td>
+                <td>Industrias del Pacífico</td>
+                <td>CON-2026-006</td>
+                <td>2026-05-04</td>
+                <td>240 h</td>
+                <td><span class="etiqueta etiqueta-amarilla">Cambiada</span></td>
+                <td class="acciones">
+                  <div class="acciones-celda">
+                    <button type="button" class="boton boton-secundario boton-chico" data-cambiar-fila>Cambiar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-anular-fila>Anular</button>
+                    <button type="button" class="boton boton-secundario boton-chico" data-editar-fila="formAsignacion">Editar</button>
+                    <button type="button" class="boton boton-peligro boton-chico" data-eliminar-fila>Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- cuántas filas se están viendo -->
+        <p class="pie-tabla" id="contadorAsignaciones">Mostrando 6 de 6 registros.</p>
+      </section>
+
+      <!-- ventana para registrar o editar una asignación -->
+      <dialog class="modal modal-compacto" id="formAsignacion" aria-labelledby="tituloAsignacion"
+              data-titulo-nuevo="Registrar asignación" data-titulo-editar="Editar asignación">
+        <div class="panel">
+          <div class="panel-cabecera">
+            <h2 class="panel-titulo" id="tituloAsignacion" data-titulo>Registrar asignación</h2>
+            <button type="button" class="boton boton-secundario boton-chico" data-cerrar-modal>Cerrar</button>
+          </div>
+          <!-- al enviar solo muestra el aviso, todavía no guarda (datos de ejemplo) -->
+          <form class="formulario" data-demo="mensajeAsignaciones"
+              data-mensaje="Asignación registrada correctamente (datos de ejemplo)."
+              data-mensaje-editar="Asignación actualizada correctamente (datos de ejemplo).">
+
+          <div class="campo">
+            <label for="estudianteAsignacion">Estudiante <span class="campo-obligatorio">*</span></label>
+            <select id="estudianteAsignacion" name="estudiante" required>
+              <option value="">Selecciona un estudiante</option>
+              <option>Mendoza Vera Carlos Andrés — 0912345678</option>
+              <option>Zambrano Loor María Fernanda — 0923456789</option>
+              <option>Pita Cedeño José Luis — 0934567890</option>
+              <option>Vélez Macías Ana Belén — 0945678901</option>
+              <option>Quishpe Toapanta Luis Miguel — 0956789012</option>
+              <option>Andrade Salinas Daniela Estefanía — 0967890123</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="empresaAsignacion">Empresa con convenio vigente <span class="campo-obligatorio">*</span></label>
+            <select id="empresaAsignacion" name="empresa" required>
+              <option value="">Selecciona una empresa</option>
+              <option>Banco Pichincha C.A. — Convenio CON-2026-001 (vigente hasta 31/03/2027)</option>
+              <option>Corporación Favorita C.A. — Convenio CON-2026-002 (vigente hasta 31/12/2027)</option>
+              <option>Cervecería Nacional CN S.A. — Convenio CON-2026-003 (vigente hasta 30/06/2027)</option>
+              <option>Clínica Kennedy S.A. — Convenio CON-2026-004 (vigente hasta 31/03/2027)</option>
+              <option>Tecnología Digital S.A. — Convenio CON-2026-005 (vigente hasta 30/09/2027)</option>
+            </select>
+            <span class="ayuda">Solo se listan empresas con convenio vigente.</span>
+          </div>
+
+          <div class="campo">
+            <label for="inicioAsignacion">Fecha de inicio <span class="campo-obligatorio">*</span></label>
+            <input type="date" id="inicioAsignacion" name="fechaInicio" required>
+          </div>
+
+          <div class="campo">
+            <label for="horasAsignacion">Horas requeridas <span class="campo-obligatorio">*</span></label>
+            <!-- horas de la práctica: entre 160 y 320 -->
+            <input type="number" id="horasAsignacion" name="horasRequeridas"
+                   min="160" max="320" step="10" placeholder="240" required>
+            <span class="ayuda">Entre 160 y 320 horas, según la carrera.</span>
+          </div>
+
+          <!-- botones del formulario -->
+          <div class="acciones-form">
+            <button type="button" class="boton boton-secundario" data-cerrar-modal>Cancelar</button>
+            <button type="submit" class="boton">Guardar asignación</button>
+          </div>
+
+        <p class="nota-obligatoria"><span class="campo-obligatorio">*</span> Campo obligatorio</p>
+        </form>
+        </div>
+      </dialog>
+
+    </main>
+  </div>
+
+  <!-- js general: menú, sesión, filtros, ventanas y botones de las tablas -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

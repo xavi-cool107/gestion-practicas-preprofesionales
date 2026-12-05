@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión – Gestión de Prácticas Preprofesionales</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pagina-login">
+
+  <main class="login-contenedor">
+
+    <!-- lado izquierdo: nombre del sistema -->
+    <div class="login-marca">
+      <div>
+        <img src="img/logo.png" alt="" width="52" height="52">
+        <p class="login-titulo">Gestión de Prácticas Preprofesionales</p>
+        <p>
+          Un solo lugar para administrar empresas, convenios, asignaciones,
+          horas de práctica y reportes de validación.
+        </p>
+      </div>
+
+      <ul class="login-lista">
+        <li>Seguimiento de convenios vigentes y vencidos.</li>
+        <li>Registro y validación de horas de práctica.</li>
+        <li>Reportes por periodo, carrera y estudiante.</li>
+      </ul>
+
+      <p class="login-pie">UNIVERSIDAD DE GUAYAQUIL</p>
+    </div>
+
+    <!-- lado derecho: formulario de acceso -->
+    <section class="login-formulario-lado">
+      <div class="caja-login">
+        <h1>Iniciar sesión</h1>
+        <p class="subtitulo">Ingresa tu usuario y contraseña para continuar.</p>
+
+        <!-- login: login.js revisa usuario y clave (no hay servidor) -->
+        <form class="formulario-login" action="dashboard.html" method="get">
+
+          <!-- elegir si entra como coordinador o estudiante -->
+          <fieldset class="selector-rol">
+            <legend class="selector-leyenda">Ingresa como</legend>
+
+            <div>
+              <input type="radio" id="rolCoordinador" name="rol" value="coordinador" checked>
+              <label for="rolCoordinador">Coordinador</label>
+            </div>
+
+            <div>
+              <input type="radio" id="rolEstudiante" name="rol" value="estudiante">
+              <label for="rolEstudiante">Estudiante</label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" autocomplete="username" required>
+          </div>
+
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <input type="password" id="clave" autocomplete="current-password" required>
+          </div>
+
+          <!-- aquí sale el error si el usuario o la clave están mal -->
+          <p class="mensaje-error" id="errorLogin" role="alert"></p>
+
+          <button type="submit" class="boton">Ingresar</button>
+        </form>
+
+        <!-- usuarios de prueba para la demo -->
+        <p class="datos-prueba">
+          <strong>Acceso de demostración</strong><br>
+          Coordinador: <code>coordinador</code> / <code>coordinador123</code><br>
+          Estudiante: <code>estudiante</code> / <code>estudiante123</code>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- js del login -->
+  <script src="js/login.js"></script>
+</body>
+</html>
